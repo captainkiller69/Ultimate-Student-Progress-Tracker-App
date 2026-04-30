@@ -1,153 +1,162 @@
-// NAVIGATION
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+// ---------- PAGE SWITCH ----------
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 }
 
-// THEME
-function toggleTheme(){
-  document.body.classList.toggle("light");
-}
-
-// TASKS
+// ---------- STORAGE ----------
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-function addTask(){
-  let text = taskInput.value;
-  let pr = priority.value;
-
-  tasks.push({text, pr, done:false});
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-
-  renderTasks();
-}
-
-function renderTasks(){
-  taskList.innerHTML="";
-  tasks.forEach((t,i)=>{
-    taskList.innerHTML+=`
-      <li>
-      <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})">
-      ${t.text} (${t.pr})
-      <button onclick="deleteTask(${i})">❌</button>
-      </li>`;
-  });
-
-  taskCount.innerText = tasks.length;
-}
-
-function toggleTask(i){
-  tasks[i].done = !tasks[i].done;
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-  renderTasks();
-}
-
-function deleteTask(i){
-  tasks.splice(i,1);
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-  renderTasks();
-}
-
-// ATTENDANCE
 let attendance = JSON.parse(localStorage.getItem("attendance")) || [];
+let subjects = JSON.parse(localStorage.getItem("subjects")) || [];
 
-function addAttendance(){
-  let s = subjectName.value;
-  let t = total.value;
-  let a = attended.value;
+// ---------- TASKS ----------
+function addTask() {
+  let input = document.getElementById("taskInput");
+  if (!input.value) return;
 
-  let percent = (a/t)*100;
-
-  attendance.push({s, percent});
-  localStorage.setItem("attendance", JSON.stringify(attendance));
-
-  renderAttendance();
+  tasks.push({ text: input.value, done: false });
+  input.value = "";
+  saveAll();
 }
 
-function renderAttendance(){
-  attendanceList.innerHTML="";
-  attendance.forEach(a=>{
-    attendanceList.innerHTML+=`<li>${a.s}: ${a.percent.toFixed(1)}%</li>`;
-  });
+function loadTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
 
-  let avg = attendance.reduce((x,y)=>x+y.percent,0)/attendance.length || 0;
-  attendanceDisplay.innerText = avg.toFixed(1)+"%";
-}
-
-// PROGRESS
-let topics = JSON.parse(localStorage.getItem("topics")) || [];
-
-function addTopic(){
-  topics.push({name:topic.value, done:false});
-  localStorage.setItem("topics", JSON.stringify(topics));
-  renderTopics();
-}
-
-function renderTopics(){
-  topicList.innerHTML="";
-  topics.forEach((t,i)=>{
-    topicList.innerHTML+=`
-      <li>
-      <input type="checkbox" onchange="toggleTopic(${i})">
-      ${t.name}
-      </li>`;
-  });
-
-  let done = topics.filter(t=>t.done).length;
-  let percent = (done/topics.length)*100 || 0;
-  progressDisplay.innerText = percent.toFixed(1)+"%";
-}
-
-function toggleTopic(i){
-  topics[i].done=!topics[i].done;
-  localStorage.setItem("topics", JSON.stringify(topics));
-  renderTopics();
-}
-
-// REMINDERS
-let reminders = [];
-
-function addReminder(){
-  let text = reminderText.value;
-  let time = reminderTime.value;
-
-  reminders.push({text,time});
-
-  setTimeout(()=>{
-    alert("Reminder: "+text);
-  }, new Date(time) - new Date());
-
-  renderReminders();
-}
-
-function renderReminders(){
-  reminderList.innerHTML="";
-  reminders.forEach(r=>{
-    reminderList.innerHTML+=`<li>${r.text}</li>`;
+  tasks.forEach((t, i) => {
+    let li = document.createElement("li");
+    li.textContent = t.text;
+    li.onclick = () => {
+      t.done = !t.done;
+      saveAll();
+    };
+    if (t.done) li.style.textDecoration = "line-through";
+    list.appendChild(li);
   });
 }
 
-// ANALYTICS CHART
-function loadChart(){
-  new Chart(document.getElementById("analyticsChart"),{
-    type:"bar",
-    data:{
-      labels:["Tasks","Attendance","Progress"],
-      datasets:[{
-        data:[
-          tasks.length,
-          parseFloat(attendanceDisplay.innerText)||0,
-          parseFloat(progressDisplay.innerText)||0
-        ]
+// ---------- ATTENDANCE ----------
+function addAttendance() {
+  let name = document.getElementById("subjectName").value;
+  let total = +document.getElementById("totalClasses").value;
+  let attended = +document.getElementById("attendedClasses").value;
+
+  if (!name) return;
+
+  attendance.push({ name, total, attended });
+  saveAll();
+}
+
+function loadAttendance() {
+  let list = document.getElementById("attendanceList");
+  list.innerHTML = "";
+
+  attendance.forEach(a => {
+    let percent = Math.round((a.attended / a.total) * 100);
+    let li = document.createElement("li");
+    li.textContent = `${a.name}: ${percent}%`;
+    list.appendChild(li);
+  });
+}
+
+// ---------- SUBJECTS ----------
+function addSubject() {
+  let input = document.getElementById("subjectInput");
+  if (!input.value) return;
+
+  subjects.push({ name: input.value });
+  input.value = "";
+  saveAll();
+}
+
+function loadSubjects() {
+  let list = document.getElementById("subjectList");
+  list.innerHTML = "";
+
+  subjects.forEach(s => {
+    let li = document.createElement("li");
+    li.textContent = s.name;
+    list.appendChild(li);
+  });
+}
+
+// ---------- ANALYTICS ----------
+let analyticsChart;
+
+function loadAnalytics() {
+  let completed = tasks.filter(t => t.done).length;
+  let pending = tasks.length - completed;
+
+  if (analyticsChart) analyticsChart.destroy();
+
+  analyticsChart = new Chart(document.getElementById("analyticsChart"), {
+    type: "bar",
+    data: {
+      labels: ["Completed", "Pending"],
+      datasets: [{
+        data: [completed, pending],
+        backgroundColor: ["#22c55e", "#ef4444"]
       }]
     }
   });
 }
 
-// LOAD
-window.onload = ()=>{
-  renderTasks();
-  renderAttendance();
-  renderTopics();
-  loadChart();
+// ---------- DASHBOARD ----------
+let taskChart;
+
+function initCharts() {
+  new Chart(document.getElementById("attendanceChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Present", "Absent"],
+      datasets: [{
+        data: [80, 20],
+        backgroundColor: ["#22c55e", "#ef4444"]
+      }]
+    }
+  });
+
+  taskChart = new Chart(document.getElementById("taskChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Done", "Remaining"],
+      datasets: [{
+        data: [0, 100],
+        backgroundColor: ["#3b82f6", "#1e293b"]
+      }]
+    }
+  });
 }
+
+function updateDashboard() {
+  let done = tasks.filter(t => t.done).length;
+  let total = tasks.length;
+
+  let percent = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById("productivity").textContent = percent + "%";
+
+  taskChart.data.datasets[0].data = [percent, 100 - percent];
+  taskChart.update();
+}
+
+// ---------- SAVE ----------
+function saveAll() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  localStorage.setItem("attendance", JSON.stringify(attendance));
+  localStorage.setItem("subjects", JSON.stringify(subjects));
+
+  loadAll();
+}
+
+function loadAll() {
+  loadTasks();
+  loadAttendance();
+  loadSubjects();
+  loadAnalytics();
+  updateDashboard();
+}
+
+// ---------- INIT ----------
+initCharts();
+loadAll();

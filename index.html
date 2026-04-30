@@ -3,108 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student OS</title>
+<title>Ultimate Student Progress Tracker</title>
 
 <link rel="stylesheet" href="style.css">
-
-<!-- Chart.js -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-<div class="container">
-
-<!-- Sidebar -->
 <div class="sidebar">
-  <h2>⚡Ultimate Student Progress Tracker</h2>
-
-  <ul>
-    <li onclick="showPage('dashboard')" class="active">Dashboard</li>
-    <li onclick="showPage('tasks')">Tasks</li>
-    <li onclick="showPage('attendance')">Attendance</li>
-    <li onclick="showPage('progress')">Progress</li>
-    <li onclick="showPage('analytics')">Analytics</li>
-    <li onclick="showPage('reminders')">Reminders</li>
-  </ul>
-
-  <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+  <div class="logo">USPT</div>
+  <div class="nav">
+    <a onclick="showPage('dashboard')">Dashboard</a>
+    <a onclick="showPage('tasks')">Tasks</a>
+    <a onclick="showPage('attendance')">Attendance</a>
+    <a onclick="showPage('subjects')">Subjects</a>
+    <a onclick="showPage('analytics')">Analytics</a>
+  </div>
 </div>
 
-<!-- Main -->
 <div class="main">
 
 <!-- DASHBOARD -->
-<section id="dashboard" class="page active">
-<h1>Dashboard</h1>
+<div id="dashboard" class="page active">
+  <h2>Dashboard</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Attendance</h3>
+      <canvas id="attendanceChart"></canvas>
+    </div>
 
-<div class="cards">
-  <div class="card"><h3>Tasks</h3><p id="taskCount">0</p></div>
-  <div class="card"><h3>Attendance</h3><p id="attendanceDisplay">0%</p></div>
-  <div class="card"><h3>Progress</h3><p id="progressDisplay">0%</p></div>
+    <div class="card">
+      <h3>Task Progress</h3>
+      <canvas id="taskChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Productivity</h3>
+      <h1 id="productivity">0%</h1>
+    </div>
+  </div>
 </div>
-
-<canvas id="mainChart"></canvas>
-</section>
 
 <!-- TASKS -->
-<section id="tasks" class="page">
-<h1>Task Manager</h1>
-
-<input id="taskInput" placeholder="Task">
-<select id="priority">
-  <option>Low</option>
-  <option>Medium</option>
-  <option>High</option>
-</select>
-
-<button onclick="addTask()">Add</button>
-
-<ul id="taskList"></ul>
-</section>
+<div id="tasks" class="page">
+  <h2>Tasks</h2>
+  <input id="taskInput" placeholder="Add task">
+  <button onclick="addTask()">Add</button>
+  <ul id="taskList"></ul>
+</div>
 
 <!-- ATTENDANCE -->
-<section id="attendance" class="page">
-<h1>Attendance</h1>
+<div id="attendance" class="page">
+  <h2>Attendance Tracker</h2>
+  <input id="subjectName" placeholder="Subject name">
+  <input id="totalClasses" type="number" placeholder="Total Classes">
+  <input id="attendedClasses" type="number" placeholder="Attended">
+  <button onclick="addAttendance()">Add</button>
 
-<input id="subjectName" placeholder="Subject">
-<input id="total" placeholder="Total">
-<input id="attended" placeholder="Attended">
+  <ul id="attendanceList"></ul>
+</div>
 
-<button onclick="addAttendance()">Add</button>
-
-<ul id="attendanceList"></ul>
-</section>
-
-<!-- PROGRESS -->
-<section id="progress" class="page">
-<h1>Subject Progress</h1>
-
-<input id="topic" placeholder="Topic">
-<button onclick="addTopic()">Add</button>
-
-<ul id="topicList"></ul>
-</section>
+<!-- SUBJECTS -->
+<div id="subjects" class="page">
+  <h2>Subjects</h2>
+  <input id="subjectInput" placeholder="Subject name">
+  <button onclick="addSubject()">Add</button>
+  <ul id="subjectList"></ul>
+</div>
 
 <!-- ANALYTICS -->
-<section id="analytics" class="page">
-<h1>Analytics</h1>
-<canvas id="analyticsChart"></canvas>
-</section>
-
-<!-- REMINDERS -->
-<section id="reminders" class="page">
-<h1>Reminders</h1>
-
-<input id="reminderText" placeholder="Reminder">
-<input type="datetime-local" id="reminderTime">
-
-<button onclick="addReminder()">Add</button>
-
-<ul id="reminderList"></ul>
-</section>
-
+<div id="analytics" class="page">
+  <h2>Analytics</h2>
+  <canvas id="analyticsChart"></canvas>
 </div>
+
 </div>
 
 <script src="app.js"></script>

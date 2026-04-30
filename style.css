@@ -1,51 +1,140 @@
 body {
   margin: 0;
-  font-family: 'Poppins';
-  background: #020617;
+  display: flex;
+  font-family: Poppins;
+  background: #0f172a;
   color: white;
 }
 
-.container {
-  display: flex;
-}
-
+/* Sidebar */
 .sidebar {
   width: 230px;
-  background: rgba(255,255,255,0.05);
+  height: 100vh;
+  background: #020617;
   padding: 20px;
 }
 
-.sidebar li {
-  padding: 10px;
-  cursor: pointer;
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: #3b82f6;
+  margin-bottom: 30px;
 }
 
+.nav a {
+  display: block;
+  padding: 10px;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.nav a:hover {
+  background: #1e293b;
+  color: white;
+}
+
+/* Main */
 .main {
   flex: 1;
   padding: 20px;
 }
 
-.card {
-  padding: 20px;
-  margin: 10px;
-  background: rgba(255,255,255,0.05);
-  border-radius: 10px;
+.header {
+  font-size: 22px;
+  margin-bottom: 20px;
 }
 
+/* Cards */
 .cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
 }
 
-input, select {
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Tasks */
+.tasks {
+  margin-top: 30px;
+}
+
+.task-input {
+  display: flex;
+  gap: 10px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+.task-input button {
+  padding: 10px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#taskList li {
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+input {
   padding: 10px;
   margin: 5px;
+  border-radius: 10px;
+  border: none;
 }
 
 button {
   padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #3b82f6;
+  color: white;
   cursor: pointer;
-  background: #38bdf8;
 }
 
-.page { display:none; }
-.page.active { display:block; }
+ul li {
+  background: #1e293b;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 10px;
+}
