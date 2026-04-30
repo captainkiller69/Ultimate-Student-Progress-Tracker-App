@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  font-family: 'Poppins';
+  background: #020617;
+  color: white;
+}
+
+.container {
+  display: flex;
+}
+
+.sidebar {
+  width: 230px;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+}
+
+.sidebar li {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+.card {
+  padding: 20px;
+  margin: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+
+.cards {
+  display: flex;
+}
+
+input, select {
+  padding: 10px;
+  margin: 5px;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+  background: #38bdf8;
+}
+
+.page { display:none; }
+.page.active { display:block; }
