@@ -138,3 +138,81 @@ ul li {
   margin-top: 8px;
   border-radius: 10px;
 }
+
+/* Glass effect */
+.card {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(59,130,246,0.4);
+}
+
+/* Sidebar active */
+.nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  background: rgba(59,130,246,0.3);
+}
+
+/* Task colors */
+.high { color: #ef4444; }
+.medium { color: #facc15; }
+.low { color: #22c55e; }
+
+/* Light mode */
+body.light {
+  background: #f1f5f9;
+  color: black;
+}
+
+body.light .card {
+  background: white;
+}
+
+/* Glass effect */
+.card {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(59,130,246,0.4);
+}
+
+/* Sidebar active */
+.nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  background: rgba(59,130,246,0.3);
+}
+
+/* Task colors */
+.high { color: #ef4444; }
+.medium { color: #facc15; }
+.low { color: #22c55e; }
+
+/* Light mode */
+body.light {
+  background: #f1f5f9;
+  color: black;
+}
+
+body.light .card {
+  background: white;
+}

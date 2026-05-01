@@ -12,9 +12,15 @@ let subjects = JSON.parse(localStorage.getItem("subjects")) || [];
 // ---------- TASKS ----------
 function addTask() {
   let input = document.getElementById("taskInput");
+
   if (!input.value) return;
 
-  tasks.push({ text: input.value, done: false });
+  tasks.push({
+    text: input.value,
+    done: false,
+    priority: "medium"
+  });
+
   input.value = "";
   saveAll();
 }
@@ -25,12 +31,18 @@ function loadTasks() {
 
   tasks.forEach((t, i) => {
     let li = document.createElement("li");
-    li.textContent = t.text;
+
+    li.innerHTML = `
+      <span class="${t.priority}">
+        ${t.done ? "✔" : "⬜"} ${t.text}
+      </span>
+    `;
+
     li.onclick = () => {
       t.done = !t.done;
       saveAll();
     };
-    if (t.done) li.style.textDecoration = "line-through";
+
     list.appendChild(li);
   });
 }
